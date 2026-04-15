@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openevolve-mcp"
+dynamic = ["version"]
+description = "MCP server that lets Claude Code drive OpenEvolve-backed evolutionary coding loops"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Dennis Berger" }]
+dependencies = [
+    "openevolve==0.2.27",
+    "fastmcp>=3.0",
+    "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+    "black>=22.0.0",
+    "ruff>=0.1.0",
+]
+
+[project.scripts]
+openevolve-mcp = "openevolve_mcp.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["openevolve_mcp*"]
+
+[tool.setuptools.dynamic]
+version = { attr = "openevolve_mcp._version.__version__" }
+
+[tool.black]
+line-length = 100
+target-version = ['py310']
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+addopts = "--strict-markers -q"
